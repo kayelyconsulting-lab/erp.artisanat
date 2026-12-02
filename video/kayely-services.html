@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Kayely Group — Présentation des services (motion design)</title>
+<!--
+  Vidéo de présentation des services Kayely Group, en motion design.
+  Toute l'animation est pilotée par render(t) (t en secondes) : la page est
+  déterministe, ce qui permet de l'exporter image par image (voir render.cjs).
+  Ouverte directement dans un navigateur, elle se joue en temps réel
+  (barre d'espace : pause / lecture, flèches : ±5 s).
+-->
+<style>
+  :root{
+    --navy:#1F3864; --navy-deep:#0E1E3D; --ink:#15294D; --blue:#3B6FB6;
+    --gold:#E8720C; --gold-light:#FFA94D; --bg:#F5F8FC; --line:#DCE4F5;
+    --soft:#5B6479; --ok:#1E7A46; --danger:#B3261E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#0E1E3D}
+  body{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;
+    background:radial-gradient(1200px 800px at 20% 10%,#24447A 0%,#16305C 45%,#0E1E3D 100%)}
+  .bg-grid{position:absolute;inset:-100px;opacity:.10;
+    background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+    background-size:80px 80px}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px)}
+  .blob.a{width:700px;height:700px;background:rgba(232,114,12,.30)}
+  .blob.b{width:800px;height:800px;background:rgba(59,111,182,.35)}
+  .scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+  [data-in]{will-change:transform,opacity}
+
+  /* ---------- typographie commune ---------- */
+  .kicker{display:inline-flex;align-items:center;gap:14px;font-size:22px;font-weight:700;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--gold-light)}
+  .kicker .num{font-variant-numeric:tabular-nums;color:#fff;background:var(--gold);border-radius:10px;padding:6px 14px;letter-spacing:.05em}
+  h1.big{font-size:88px;line-height:1.02;font-weight:800;letter-spacing:-.02em}
+  h2.title{font-size:62px;line-height:1.05;font-weight:800;letter-spacing:-.02em;margin-top:26px}
+  h2.title em{font-style:normal;color:var(--gold-light)}
+  p.lead{font-size:27px;line-height:1.45;color:#C9D6EE;margin-top:26px;max-width:740px}
+  ul.points{list-style:none;margin-top:38px;display:flex;flex-direction:column;gap:20px}
+  ul.points li{display:flex;gap:18px;align-items:flex-start;font-size:25px;line-height:1.35;color:#EAF0FA}
+  ul.points li b{color:#fff}
+  ul.points .ck{flex:0 0 38px;height:38px;border-radius:50%;background:rgba(232,114,12,.18);border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;margin-top:-2px}
+  ul.points .ck svg{width:20px;height:20px;stroke:var(--gold-light);stroke-width:3;fill:none}
+  .left{position:absolute;left:130px;top:150px;width:780px}
+  .right{position:absolute;left:1000px;top:130px;width:800px;height:820px}
+
+  /* ---------- cartes « application » ---------- */
+  .card{position:absolute;background:#fff;color:var(--ink);border-radius:26px;box-shadow:0 40px 90px rgba(0,0,0,.35)}
+  .card .hd{display:flex;align-items:center;justify-content:space-between;padding:26px 34px;border-bottom:1px solid var(--line)}
+  .card .hd .t{font-size:24px;font-weight:800;color:var(--navy)}
+  .card .hd .s{font-size:18px;color:var(--soft);font-weight:600}
+  .pill{display:inline-block;padding:7px 16px;border-radius:999px;font-size:17px;font-weight:700}
+  .pill.ok{background:#E3F3EA;color:var(--ok)} .pill.or{background:#FDEBDC;color:var(--gold)} .pill.bl{background:#E6EEFA;color:var(--navy)}
+  .toast{position:absolute;display:flex;gap:18px;align-items:center;background:#fff;color:var(--ink);border-radius:18px;
+    padding:20px 26px;box-shadow:0 25px 60px rgba(0,0,0,.35);font-size:21px;font-weight:600}
+  .toast .ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 52px}
+  .toast .ic svg{width:28px;height:28px;stroke:#fff;stroke-width:2.4;fill:none}
+  .toast small{display:block;font-size:17px;color:var(--soft);font-weight:500;margin-top:3px}
+  .ico{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- barre de chapitres ---------- */
+  #chapters{position:absolute;left:130px;right:130px;bottom:56px;display:flex;gap:14px;opacity:0}
+  #chapters .c{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.15);overflow:hidden;position:relative}
+  #chapters .c i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+  #chapters .c:last-child .lbl{left:auto;right:0}
+  #chapters .lbl{position:absolute;left:0;top:-36px;font-size:16px;font-weight:600;letter-spacing:.08em;color:#9FB2D6;text-transform:uppercase;white-space:nowrap}
+  #brand{position:absolute;right:130px;top:60px;font-size:20px;font-weight:800;letter-spacing:.2em;opacity:0}
+  #brand span{color:var(--gold-light)}
+
+  /* ---------- intro ---------- */
+  .logo-mark{position:absolute;left:50%;top:330px;width:170px;height:170px;margin-left:-85px;border-radius:40px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;
+    box-shadow:0 30px 80px rgba(232,114,12,.45)}
+  .logo-mark span{font-size:110px;font-weight:900;color:#fff;line-height:1}
+  .center{position:absolute;left:0;right:0;text-align:center}
+  .wordmark{top:540px;font-size:110px;font-weight:900;letter-spacing:.12em}
+  .wordmark .g{color:var(--gold-light)}
+  .wordmark .ch{display:inline-block}
+  .rule{position:absolute;left:50%;top:690px;width:520px;height:4px;margin-left:-260px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .tagline{top:725px;font-size:34px;color:#C9D6EE;font-weight:500}
+
+  /* ---------- vue d'ensemble ---------- */
+  .ov-title{top:120px;font-size:64px;font-weight:800;letter-spacing:-.02em}
+  .ov-title em{font-style:normal;color:var(--gold-light)}
+  .ov-sub{top:215px;font-size:28px;color:#C9D6EE}
+  .tiles{position:absolute;left:150px;right:150px;top:330px;display:flex;flex-wrap:wrap;justify-content:center;gap:34px}
+  .tiles .tile{width:370px}
+  .tile{position:relative;height:270px;border-radius:26px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);
+    padding:34px;display:flex;flex-direction:column;justify-content:space-between}
+  .tile .ib{width:78px;height:78px;border-radius:20px;background:rgba(232,114,12,.18);display:flex;align-items:center;justify-content:center;color:var(--gold-light)}
+  .tile .ib svg{width:42px;height:42px}
+  .tile .n{font-size:18px;font-weight:700;color:#9FB2D6;letter-spacing:.1em}
+  .tile .nm{font-size:30px;font-weight:800;line-height:1.15}
+  .tile.new{background:linear-gradient(160deg,rgba(232,114,12,.35),rgba(232,114,12,.10));border-color:var(--gold)}
+  .badge-new{position:absolute;top:-18px;right:24px;background:var(--gold);color:#fff;font-size:17px;font-weight:800;letter-spacing:.14em;
+    padding:9px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(232,114,12,.5)}
+
+  /* ---------- 01 facturation ---------- */
+  .flow{position:absolute;left:0;top:0;width:800px;display:flex;justify-content:space-between;align-items:center}
+  .flow .st{background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 18px;font-size:19px;font-weight:700;color:#C9D6EE}
+  .flow .st.on{background:var(--gold);border-color:var(--gold);color:#fff}
+  .flow .ar{flex:1;height:3px;margin:0 8px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+  .flow .ar i{position:absolute;inset:0;background:var(--gold-light);transform-origin:left;transform:scaleX(0)}
+  .inv{left:40px;top:110px;width:720px;height:700px}
+  .inv .meta{display:flex;justify-content:space-between;padding:22px 34px 8px;font-size:18px;color:var(--soft)}
+  .inv .meta b{display:block;color:var(--ink);font-size:21px;margin-top:4px}
+  .inv table{width:calc(100% - 68px);margin:14px 34px;border-collapse:collapse;font-size:20px}
+  .inv th{text-align:left;color:var(--soft);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:12px 0;border-bottom:2px solid var(--line)}
+  .inv td{padding:13px 0;border-bottom:1px solid var(--line);font-weight:600}
+  .inv td.r,.inv th.r{text-align:right}
+  .inv .tot{position:absolute;left:34px;right:34px;bottom:34px;background:var(--bg);border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center}
+  .inv .tot span{font-size:20px;color:var(--soft);font-weight:700}
+  .inv .tot b{font-size:38px;color:var(--navy);font-variant-numeric:tabular-nums}
+  .stamp{position:absolute;left:40px;top:455px;background:rgba(255,255,255,.85);border:6px solid var(--ok);color:var(--ok);font-size:44px;font-weight:900;letter-spacing:.12em;padding:6px 26px;border-radius:14px;transform:rotate(-12deg)}
+
+  /* ---------- 02 stocks ---------- */
+  .stk{left:0;top:40px;width:800px;height:600px}
+  .bars{position:absolute;left:60px;right:40px;top:120px;height:380px;display:flex;align-items:flex-end;gap:34px;border-bottom:2px solid var(--line)}
+  .bar{flex:1;position:relative;height:100%;display:flex;align-items:flex-end}
+  .bar i{display:block;width:100%;border-radius:12px 12px 0 0;background:linear-gradient(180deg,var(--blue),var(--navy));transform-origin:bottom}
+  .bar i.low{background:linear-gradient(180deg,#E25A4F,var(--danger))}
+  .bar .lb{position:absolute;bottom:-46px;left:-10px;right:-10px;text-align:center;font-size:17px;font-weight:700;color:var(--soft)}
+  .bar .qt{position:absolute;left:0;right:0;text-align:center;font-size:18px;font-weight:800;color:var(--navy)}
+  .thr{position:absolute;left:40px;right:30px;border-top:3px dashed var(--gold)}
+  .thr span{position:absolute;right:0;top:-34px;font-size:16px;font-weight:700;color:var(--gold);background:#fff;padding:2px 8px}
+
+  /* ---------- 03 trésorerie ---------- */
+  .tre{left:0;top:200px;width:800px;height:460px}
+  .kpis{position:absolute;left:0;top:0;width:800px;display:flex;gap:22px}
+  .kpi{flex:1;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.18);border-radius:20px;padding:22px 24px}
+  .kpi .l{font-size:17px;font-weight:700;color:#9FB2D6;letter-spacing:.08em;text-transform:uppercase}
+  .kpi .v{font-size:32px;font-weight:800;margin-top:8px;font-variant-numeric:tabular-nums}
+  .kpi .v small{font-size:18px;color:#9FB2D6;font-weight:600}
+
+  /* ---------- 04 comptabilité ---------- */
+  .jr{left:0;top:0;width:800px;height:520px}
+  .jr table{width:calc(100% - 68px);margin:10px 34px;border-collapse:collapse;font-size:19px}
+  .jr th{text-align:left;color:var(--soft);font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:12px 0;border-bottom:2px solid var(--line)}
+  .jr td{padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}
+  .jr td.cpt{color:var(--blue);font-weight:800;width:110px}
+  .jr td.r,.jr th.r{text-align:right;font-variant-numeric:tabular-nums;width:150px}
+  .jr .bal{position:absolute;left:34px;right:34px;bottom:26px;display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+  .docs{position:absolute;left:0;top:580px;width:800px;display:flex;gap:20px}
+  .doc{flex:1;height:200px;border-radius:20px;background:#fff;color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    box-shadow:0 25px 60px rgba(0,0,0,.3);font-size:21px;font-weight:800;text-align:center;line-height:1.2;padding:0 10px}
+  .doc svg{width:54px;height:54px;color:var(--gold)}
+
+  /* ---------- 05 paie ---------- */
+  .team{position:absolute;left:0;top:0;width:800px;display:flex;gap:18px;align-items:center}
+  .av{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#fff;border:4px solid rgba(255,255,255,.25)}
+  .team .more{font-size:22px;color:#C9D6EE;font-weight:600;margin-left:10px}
+  .slip{left:40px;top:130px;width:720px;height:640px}
+  .slip .row{display:flex;justify-content:space-between;padding:17px 34px;font-size:21px;font-weight:600;border-bottom:1px solid var(--line)}
+  .slip .row span:last-child{font-variant-numeric:tabular-nums}
+  .slip .row.neg span:last-child{color:var(--danger)}
+  .slip .row.pos span:last-child{color:var(--ok)}
+  .slip .emp{display:flex;gap:18px;align-items:center;padding:22px 34px;border-bottom:1px solid var(--line)}
+  .slip .emp .av{width:64px;height:64px;font-size:22px;border:none}
+  .slip .emp b{font-size:23px;display:block} .slip .emp small{font-size:17px;color:var(--soft)}
+  .slip .net{position:absolute;left:34px;right:34px;bottom:30px;background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff;border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center}
+  .slip .net span{font-size:20px;font-weight:700;opacity:.85}
+  .slip .net b{font-size:38px;font-variant-numeric:tabular-nums}
+
+  /* ---------- 06 gestion de projet ---------- */
+  .flash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;z-index:5}
+  .flash .ring{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:6px solid var(--gold)}
+  .flash .nb{font-size:30px;font-weight:800;letter-spacing:.4em;color:var(--gold-light)}
+  .flash .tt{font-size:110px;font-weight:900;letter-spacing:-.02em}
+  .newtag{display:inline-block;margin-left:16px;background:var(--gold);color:#fff;font-size:18px;font-weight:800;letter-spacing:.16em;padding:8px 14px;border-radius:10px;vertical-align:middle}
+  .gantt{left:0;top:0;width:800px;height:530px}
+  .g-head{display:flex;margin:18px 34px 4px 214px;font-size:15px;font-weight:700;color:var(--soft);letter-spacing:.06em}
+  .g-head span{flex:1;text-align:left;border-left:1px solid var(--line);padding-left:6px}
+  .g-row{display:flex;align-items:center;height:62px;margin:0 34px}
+  .g-row .nm{width:180px;font-size:19px;font-weight:700;color:var(--ink)}
+  .g-row .trk{flex:1;position:relative;height:100%;border-left:1px solid var(--line)}
+  .g-bar{position:absolute;top:15px;height:32px;border-radius:9px;background:#DCE6F7;transform-origin:left;overflow:hidden}
+  .g-bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--navy),var(--blue));border-radius:9px}
+  .g-bar.or i{background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+  .ms{position:absolute;top:19px;width:24px;height:24px;background:var(--gold);transform:rotate(45deg);border-radius:4px;box-shadow:0 0 0 4px #fff}
+  .today{position:absolute;top:130px;bottom:40px;width:3px;background:var(--danger);border-radius:2px}
+  .today span{position:absolute;bottom:-26px;left:-40px;width:80px;text-align:center;font-size:14px;font-weight:800;color:var(--danger)}
+  .ringcard{left:0;top:560px;width:300px;height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ringcard .pct{position:absolute;top:76px;width:100%;text-align:center;font-size:44px;font-weight:900;color:var(--navy)}
+  .ringcard .cap{font-size:18px;font-weight:700;color:var(--soft);margin-top:12px}
+  .budget{left:330px;top:560px;width:470px;height:250px;padding:30px 34px}
+  .budget .l{font-size:18px;font-weight:700;color:var(--soft);letter-spacing:.06em;text-transform:uppercase}
+  .budget .v{white-space:nowrap;font-size:36px;font-weight:900;color:var(--navy);margin-top:8px;font-variant-numeric:tabular-nums}
+  .budget .v small{font-size:17px;color:var(--soft);font-weight:600}
+  .gauge{height:18px;border-radius:9px;background:var(--line);margin-top:22px;overflow:hidden}
+  .gauge i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#3BAA6A);transform-origin:left}
+  .budget .lg{display:flex;justify-content:space-between;margin-top:16px;font-size:17px;color:var(--soft);font-weight:600}
+  .kanban{left:0;top:0;width:800px;height:780px}
+  .cols{position:absolute;left:24px;right:24px;top:90px;bottom:24px;display:flex;gap:18px}
+  .col{flex:1;background:var(--bg);border-radius:18px;padding:16px}
+  .col h4{font-size:17px;font-weight:800;color:var(--soft);letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
+  .kc{position:absolute;left:0;top:0;width:206px;background:#fff;border-radius:14px;padding:16px 16px 14px;box-shadow:0 8px 22px rgba(21,41,77,.12);border-left:6px solid var(--blue)}
+  .kc b{display:block;font-size:18px;color:var(--ink);line-height:1.25}
+  .kc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14px;color:var(--soft);font-weight:700}
+  .kc .who{width:30px;height:30px;border-radius:50%;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+  /* ---------- 07 hébergement & accompagnement ---------- */
+  .shield{position:absolute;left:250px;top:170px;width:300px;height:300px;display:flex;align-items:center;justify-content:center}
+  .shield .core{width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;box-shadow:0 30px 90px rgba(232,114,12,.5)}
+  .shield .core svg{width:120px;height:120px;stroke:#fff;stroke-width:1.8;fill:none}
+  .orbit{position:absolute;left:400px;top:320px;width:0;height:0}
+  .sat{position:absolute;width:92px;height:92px;margin:-46px;border-radius:24px;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+  .sat svg{width:46px;height:46px}
+  .feat{position:absolute;left:0;top:620px;width:800px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .feat div{background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 22px;font-size:20px;font-weight:700}
+  .feat div small{display:block;font-size:16px;color:#9FB2D6;font-weight:500;margin-top:4px}
+
+  /* ---------- outro ---------- */
+  .cta{position:absolute;left:50%;top:700px;transform:translateX(-50%);background:linear-gradient(90deg,var(--gold),var(--gold-light));
+    border-radius:20px;padding:28px 56px;font-size:36px;font-weight:800;box-shadow:0 30px 80px rgba(232,114,12,.45);white-space:nowrap}
+  .url{top:860px;font-size:32px;font-weight:700;letter-spacing:.06em;color:#C9D6EE}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg-grid" id="grid"></div>
+  <div class="blob a" id="blobA"></div>
+  <div class="blob b" id="blobB"></div>
+
+  <!-- ===================== 0. INTRO ===================== -->
+  <section class="scene" id="s-intro" data-start="0" data-dur="6.5">
+    <div class="logo-mark" data-in="0.2" data-fx="spin"><span>K</span></div>
+    <div class="center wordmark" id="wordmark"></div>
+    <div class="rule" data-in="1.6" data-fx="grow"></div>
+    <div class="center tagline" data-in="2.0" data-fx="up">Solutions de gestion &amp; accompagnement des entreprises</div>
+    <div class="center tagline" style="top:800px;font-size:24px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-light);font-weight:700" data-in="3.0" data-fx="fade">Présentation de nos services</div>
+  </section>
+
+  <!-- ===================== 1. VUE D'ENSEMBLE ===================== -->
+  <section class="scene" id="s-overview" data-start="6.5" data-dur="7.5">
+    <div class="center ov-title" data-in="0.1" data-fx="up"><em>7 services</em> pour piloter votre entreprise</div>
+    <div class="center ov-sub" data-in="0.5" data-fx="up">Une offre complète, de la vente à la comptabilité, des équipes aux projets.</div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <!-- ===================== 2. FACTURATION ===================== -->
+  <section class="scene" id="s1" data-start="14" data-dur="11" data-chapter="0">
+    <div class="left">
+      <div class="kicker" data-in="0.1" data-fx="left"><span class="num">01</span> Ventes</div>
+      <h2 class="title" data-in="0.3" data-fx="left">Facturation<br><em>&amp; ventes</em></h2>
+      <p class="lead" data-in="0.6" data-fx="left">Du premier devis jusqu'à l'encaissement, tout le cycle de vente est suivi au même endroit, sans ressaisie.</p>
+      <ul class="points">
+        <li data-in="1.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Devis, bons de commande et de livraison</b> convertis en facture en un clic.</span></li>
+        <li data-in="2.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Prix, taxes et totaux calculés automatiquement</b> — fini les erreurs de calcul.</span></li>
+        <li data-in="3.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Avoirs et relances clients</b> pour réduire les impayés.</span></li>
+        <li data-in="4.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Fichier clients</b> avec historique et solde de chacun.</span></li>
+      </ul>
+    </div>
+    <div class="right">
+      <div class="flow" data-in="0.6" data-fx="down">
+        <div class="st" id="f0">Devis</div><div class="ar"><i id="fa0"></i></div>
+        <div class="st" id="f1">Commande</div><div class="ar"><i id="fa1"></i></div>
+        <div class="st" id="f2">Livraison</div><div class="ar"><i id="fa2"></i></div>
+        <div class="st" id="f3">Facture</div>
+      </div>
+      <div class="card inv" data-in="0.9" data-fx="up">
+        <div class="hd"><span class="t">FACTURE FV-2026-0142</span><span class="pill bl">Client : Atelier Bois d'Ébène</span></div>
+        <div class="meta"><span>Date<b>02/12/2026</b></span><span>Échéance<b>02/01/2027</b></span><span>Règlement<b>Mobile Money</b></span></div>
+        <table>
+          <tr><th>Désignation</th><th class="r">Qté</th><th class="r">Montant</th></tr>
+          <tr data-in="2.0" data-fx="right"><td>Table en teck massif</td><td class="r">2</td><td class="r">640 000</td></tr>
+          <tr data-in="2.5" data-fx="right"><td>Chaises sculptées</td><td class="r">8</td><td class="r">440 000</td></tr>
+          <tr data-in="3.0" data-fx="right"><td>Vernis &amp; finitions</td><td class="r">1</td><td class="r">85 000</td></tr>
+          <tr data-in="3.5" data-fx="right"><td>Livraison &amp; pose</td><td class="r">1</td><td class="r">45 000</td></tr>
+        </table>
+        <div class="tot"><span>TOTAL TTC</span><b id="invTot">0 FCFA</b></div>
+        <div class="stamp" data-in="6.2" data-fx="stamp">PAYÉE</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. STOCKS ===================== -->
+  <section class="scene" id="s2" data-start="25" data-dur="11" data-chapter="1">
+    <div class="left">
+      <div class="kicker" data-in="0.1" data-fx="left"><span class="num">02</span> Logistique</div>
+      <h2 class="title" data-in="0.3" data-fx="left">Gestion<br><em>des stocks</em></h2>
+      <p class="lead" data-in="0.6" data-fx="left">Vous savez à tout moment ce que vous avez en magasin, ce qui sort et ce qu'il faut racheter.</p>
+      <ul class="points">
+        <li data-in="1.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Entrées, sorties et inventaires</b> mis à jour à chaque vente ou achat.</span></li>
+        <li data-in="2.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Alertes de stock minimum</b> avant la rupture.</span></li>
+        <li data-in="3.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Suggestions de réapprovisionnement</b> et bons de commande fournisseurs.</span></li>
+        <li data-in="4.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Valorisation du stock</b> pour connaître la valeur réelle de votre magasin.</span></li>
+      </ul>
+    </div>
+    <div class="right">
+      <div class="card stk" data-in="0.8" data-fx="up">
+        <div class="hd"><span class="t">Niveaux de stock</span><span class="s">Magasin principal</span></div>
+        <div class="bars" id="bars"></div>
+        <div class="thr" id="thr"><span>Seuil d'alerte</span></div>
+      </div>
+      <div class="toast" style="left:60px;top:680px;width:720px" data-in="5.6" data-fx="pop">
+        <div class="ic" style="background:var(--danger)"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg></div>
+        <div>Alerte de stock : Planches de teck<small>Réapprovisionnement suggéré : 120 unités — bon de commande prêt</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. TRÉSORERIE ===================== -->
+  <section class="scene" id="s3" data-start="36" data-dur="11" data-chapter="2">
+    <div class="left">
+      <div class="kicker" data-in="0.1" data-fx="left"><span class="num">03</span> Finances</div>
+      <h2 class="title" data-in="0.3" data-fx="left">Trésorerie<br><em>&amp; paiements</em></h2>
+      <p class="lead" data-in="0.6" data-fx="left">Caisses, banques et mobile money réunis : une vision claire de votre argent, aujourd'hui et demain.</p>
+      <ul class="points">
+        <li data-in="1.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Soldes en temps réel</b> par caisse, banque et portefeuille mobile.</span></li>
+        <li data-in="2.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Paiement en ligne</b> par carte et mobile money (CinetPay).</span></li>
+        <li data-in="3.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Rapprochement bancaire automatique</b> à partir de vos relevés.</span></li>
+        <li data-in="4.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Prévisionnel de trésorerie</b> pour anticiper les besoins.</span></li>
+      </ul>
+    </div>
+    <div class="right">
+      <div class="kpis">
+        <div class="kpi" data-in="0.8" data-fx="down"><div class="l">Caisse</div><div class="v" id="k0">0 <small>FCFA</small></div></div>
+        <div class="kpi" data-in="1.0" data-fx="down"><div class="l">Banque</div><div class="v" id="k1">0 <small>FCFA</small></div></div>
+        <div class="kpi" data-in="1.2" data-fx="down"><div class="l">Mobile money</div><div class="v" id="k2">0 <small>FCFA</small></div></div>
+      </div>
+      <div class="card tre" data-in="1.2" data-fx="up">
+        <div class="hd"><span class="t">Trésorerie — 6 mois</span><span class="pill ok" id="treUp">+38 %</span></div>
+        <svg width="800" height="370" viewBox="0 0 800 370" style="position:absolute;left:0;top:85px">
+          <defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B6FB6" stop-opacity=".35"/><stop offset="1" stop-color="#3B6FB6" stop-opacity="0"/></linearGradient></defs>
+          <g stroke="#DCE4F5" stroke-width="1"><line x1="50" y1="60" x2="760" y2="60"/><line x1="50" y1="140" x2="760" y2="140"/><line x1="50" y1="220" x2="760" y2="220"/><line x1="50" y1="300" x2="760" y2="300"/></g>
+          <path id="treArea" fill="url(#gA)" d="M50 250 C130 240 170 200 230 210 S350 170 400 180 S520 120 580 110 S700 70 760 60 L760 300 L50 300Z"/>
+          <path id="treLine" fill="none" stroke="#1F3864" stroke-width="5" stroke-linecap="round" d="M50 250 C130 240 170 200 230 210 S350 170 400 180 S520 120 580 110 S700 70 760 60"/>
+          <path id="treFc" fill="none" stroke="#E8720C" stroke-width="4" stroke-dasharray="10 10" d="M760 60 L760 60"/>
+          <circle id="treDot" r="10" fill="#E8720C" stroke="#fff" stroke-width="4" cx="50" cy="250"/>
+          <g font-size="16" font-weight="700" fill="#5B6479" font-family="Inter"><text x="50" y="335">Juil.</text><text x="190" y="335">Août</text><text x="330" y="335">Sept.</text><text x="470" y="335">Oct.</text><text x="610" y="335">Nov.</text><text x="730" y="335">Déc.</text></g>
+        </svg>
+      </div>
+      <div class="toast" style="left:120px;top:700px;width:640px" data-in="5.4" data-fx="pop">
+        <div class="ic" style="background:var(--ok)"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
+        <div>Paiement reçu — 75 000 FCFA<small>Facture FV-2026-0142 · Orange Money · rapproché automatiquement</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. COMPTABILITÉ ===================== -->
+  <section class="scene" id="s4" data-start="47" data-dur="11" data-chapter="3">
+    <div class="left">
+      <div class="kicker" data-in="0.1" data-fx="left"><span class="num">04</span> Conformité</div>
+      <h2 class="title" data-in="0.3" data-fx="left">Comptabilité OHADA<br><em>&amp; fiscalité</em></h2>
+      <p class="lead" data-in="0.6" data-fx="left">Chaque opération génère son écriture SYSCOHADA. Vos états et déclarations sont prêts quand vous en avez besoin.</p>
+      <ul class="points">
+        <li data-in="1.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Écritures automatiques</b> : ventes, achats, trésorerie, paie, immobilisations.</span></li>
+        <li data-in="2.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Journal, grand livre et balance</b> toujours équilibrés.</span></li>
+        <li data-in="3.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Bilan et compte de résultat</b> (SYSCOHADA révisé).</span></li>
+        <li data-in="4.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Déclaration de TVA et liasse fiscale DSF</b> (DGI Côte d'Ivoire).</span></li>
+      </ul>
+    </div>
+    <div class="right">
+      <div class="card jr" data-in="0.8" data-fx="up">
+        <div class="hd"><span class="t">Journal des ventes</span><span class="s">Pièce FV-2026-0142</span></div>
+        <table>
+          <tr><th>Compte</th><th>Libellé</th><th class="r">Débit</th><th class="r">Crédit</th></tr>
+          <tr data-in="1.8" data-fx="right"><td class="cpt">411</td><td>Clients</td><td class="r">1 427 900</td><td class="r"></td></tr>
+          <tr data-in="2.4" data-fx="right"><td class="cpt">701</td><td>Ventes de marchandises</td><td class="r"></td><td class="r">1 210 000</td></tr>
+          <tr data-in="3.0" data-fx="right"><td class="cpt">4431</td><td>TVA facturée (18 %)</td><td class="r"></td><td class="r">217 800</td></tr>
+          <tr data-in="3.6" data-fx="right"><td class="cpt">521</td><td>Banque</td><td class="r">1 427 900</td><td class="r"></td></tr>
+          <tr data-in="3.9" data-fx="right"><td class="cpt">411</td><td>Clients — règlement</td><td class="r"></td><td class="r">1 427 900</td></tr>
+        </table>
+        <div class="bal" data-in="4.6" data-fx="pop"><span style="color:var(--soft)">Total débit = total crédit</span><span class="pill ok">✓ Écriture équilibrée</span></div>
+      </div>
+      <div class="docs">
+        <div class="doc" data-in="5.4" data-fx="pop"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 006 0L7 7zM17 7l-3 7a3 3 0 006 0l-3-7z"/></svg>Bilan</div>
+        <div class="doc" data-in="5.8" data-fx="pop"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Compte de<br>résultat</div>
+        <div class="doc" data-in="6.2" data-fx="pop"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Déclaration<br>de TVA</div>
+        <div class="doc" data-in="6.6" data-fx="pop"><svg class="ico" viewBox="0 0 24 24"><path d="M6 2h9l3 3v17H6V2z"/><path d="M9 13l2 2 4-4"/></svg>Liasse<br>DSF</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. RH & PAIE ===================== -->
+  <section class="scene" id="s5" data-start="58" data-dur="11" data-chapter="4">
+    <div class="left">
+      <div class="kicker" data-in="0.1" data-fx="left"><span class="num">05</span> Équipes</div>
+      <h2 class="title" data-in="0.3" data-fx="left">Ressources humaines<br><em>&amp; paie</em></h2>
+      <p class="lead" data-in="0.6" data-fx="left">Vos collaborateurs, leurs contrats et leurs salaires gérés simplement, dans le respect des règles locales.</p>
+      <ul class="points">
+        <li data-in="1.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Fiches employés</b>, congés, primes, avances et prêts.</span></li>
+        <li data-in="2.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Bulletins de paie</b> calculés automatiquement chaque mois.</span></li>
+        <li data-in="3.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Cotisations CNPS et impôt ITS</b> selon les barèmes en vigueur.</span></li>
+        <li data-in="4.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Livre de paie et évaluations</b> pour suivre vos talents.</span></li>
+      </ul>
+    </div>
+    <div class="right">
+      <div class="team" id="team"></div>
+      <div class="card slip" data-in="1.0" data-fx="up">
+        <div class="hd"><span class="t">Bulletin de paie</span><span class="pill bl">Novembre 2026</span></div>
+        <div class="emp"><div class="av" style="background:#3B6FB6">AK</div><div><b>Aya Koffi</b><small>Menuisière qualifiée · Atelier</small></div></div>
+        <div class="row" data-in="2.0" data-fx="right"><span>Salaire de base</span><span>320 000</span></div>
+        <div class="row pos" data-in="2.5" data-fx="right"><span>Prime de rendement</span><span>+ 45 000</span></div>
+        <div class="row pos" data-in="3.0" data-fx="right"><span>Indemnité de transport</span><span>+ 30 000</span></div>
+        <div class="row neg" data-in="3.5" data-fx="right"><span>Cotisation CNPS</span><span>− 22 960</span></div>
+        <div class="row neg" data-in="4.0" data-fx="right"><span>Impôt sur salaire (ITS)</span><span>− 18 400</span></div>
+        <div class="net"><span>NET À PAYER</span><b id="netPay">0 FCFA</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. GESTION DE PROJET (NOUVEAU) ===================== -->
+  <section class="scene" id="s6" data-start="69" data-dur="18" data-chapter="5">
+    <div class="flash" id="flash">
+      <div class="ring" id="flashRing"></div>
+      <div class="nb" data-in="0.15" data-fx="fade">NOUVEAU SERVICE</div>
+      <div class="tt" data-in="0.3" data-fx="zoom">Gestion de projet</div>
+    </div>
+    <div id="pmMain">
+      <div class="left">
+        <div class="kicker" data-in="2.4" data-fx="left"><span class="num">06</span> Pilotage <span class="newtag">NOUVEAU</span></div>
+        <h2 class="title" data-in="2.6" data-fx="left">Gestion<br><em>de projet</em></h2>
+        <p class="lead" data-in="2.9" data-fx="left">Planifiez, suivez et livrez vos chantiers et commandes dans les délais et le budget — en lien direct avec vos ventes, vos stocks et votre comptabilité.</p>
+        <ul class="points">
+          <li data-in="4.0" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Planning Gantt et jalons</b> : chaque étape datée, les retards repérés tout de suite.</span></li>
+          <li data-in="5.2" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Tâches et équipes</b> sur un tableau Kanban : qui fait quoi, et où en est-on.</span></li>
+          <li data-in="10.4" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Budget et rentabilité</b> : coûts, achats et heures comparés au devis.</span></li>
+          <li data-in="11.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Tableaux de bord et rapports</b> clients pour piloter et rendre compte.</span></li>
+        </ul>
+      </div>
+      <div class="right">
+        <div id="pmA">
+          <div class="card gantt" data-in="3.0" data-fx="up">
+            <div class="hd"><span class="t">Projet : Aménagement Hôtel Lagune</span><span class="pill or">En cours</span></div>
+            <div class="g-head"><span>Sem. 1</span><span>Sem. 2</span><span>Sem. 3</span><span>Sem. 4</span><span>Sem. 5</span><span>Sem. 6</span></div>
+            <div id="gRows"></div>
+            <div class="today" id="today"><span>Aujourd'hui</span></div>
+          </div>
+          <div class="card ringcard" data-in="4.2" data-fx="pop">
+            <svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="#DCE4F5" stroke-width="16"/>
+              <circle id="ringArc" cx="85" cy="85" r="70" fill="none" stroke="#E8720C" stroke-width="16" stroke-linecap="round" stroke-dasharray="440" stroke-dashoffset="440" transform="rotate(-90 85 85)"/></svg>
+            <div class="pct" id="ringPct">0 %</div>
+            <div class="cap">Avancement global</div>
+          </div>
+          <div class="card budget" data-in="4.6" data-fx="pop">
+            <div class="l">Budget consommé</div>
+            <div class="v" id="budV">0 <small>/ 18 500 000 FCFA</small></div>
+            <div class="gauge"><i id="budG"></i></div>
+            <div class="lg"><span>Dans le budget prévu</span><span id="budP">0 %</span></div>
+          </div>
+        </div>
+        <div id="pmB">
+          <div class="card kanban">
+            <div class="hd"><span class="t">Tableau des tâches</span><span class="s">Équipe atelier · 6 membres</span></div>
+            <div class="cols">
+              <div class="col"><h4>À faire <span id="cnt0">2</span></h4></div>
+              <div class="col"><h4>En cours <span id="cnt1">2</span></h4></div>
+              <div class="col"><h4>Terminé <span id="cnt2">2</span></h4></div>
+            </div>
+            <div id="kcards"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 8. HÉBERGEMENT & ACCOMPAGNEMENT ===================== -->
+  <section class="scene" id="s7" data-start="87" data-dur="10" data-chapter="6">
+    <div class="left">
+      <div class="kicker" data-in="0.1" data-fx="left"><span class="num">07</span> Sérénité</div>
+      <h2 class="title" data-in="0.3" data-fx="left">Hébergement sécurisé<br><em>&amp; accompagnement</em></h2>
+      <p class="lead" data-in="0.6" data-fx="left">Nous hébergeons, protégeons et faisons évoluer votre outil. Vous vous concentrez sur votre métier.</p>
+      <ul class="points">
+        <li data-in="1.6" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Accès en ligne</b> depuis un ordinateur, une tablette ou un téléphone.</span></li>
+        <li data-in="2.4" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Sécurité renforcée</b> : double authentification, droits par utilisateur, journal d'activité.</span></li>
+        <li data-in="3.2" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Espace dédié par société</b> et sauvegardes de vos données.</span></li>
+        <li data-in="4.0" data-fx="left"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span><b>Installation, formation et support</b> par l'équipe Kayely Group.</span></li>
+      </ul>
+    </div>
+    <div class="right">
+      <div class="shield" data-in="0.6" data-fx="spin"><div class="core"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div></div>
+      <div class="orbit" id="orbit"></div>
+      <div class="feat">
+        <div data-in="4.6" data-fx="up">Disponible 24 h/24<small>Hébergement web professionnel</small></div>
+        <div data-in="4.9" data-fx="up">Double authentification<small>Code à usage unique (TOTP)</small></div>
+        <div data-in="5.2" data-fx="up">Multi-sociétés<small>Chaque entreprise a son espace</small></div>
+        <div data-in="5.5" data-fx="up">Support dédié<small>Formation de vos équipes</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 9. OUTRO ===================== -->
+  <section class="scene" id="s-outro" data-start="97" data-dur="7">
+    <div class="logo-mark" style="top:150px" data-in="0.1" data-fx="spin"><span>K</span></div>
+    <div class="center" style="top:360px;font-size:96px;font-weight:900;letter-spacing:.12em" data-in="0.4" data-fx="up">KAYELY <span style="color:var(--gold-light)">GROUP</span></div>
+    <div class="center" style="top:500px;font-size:36px;color:#C9D6EE;font-weight:500;line-height:1.4" data-in="0.9" data-fx="up">Un seul partenaire pour gérer, piloter<br>et faire grandir votre entreprise.</div>
+    <div class="cta" data-in="1.8" data-fx="pop">Demandez votre démonstration</div>
+    <div class="center url" data-in="2.4" data-fx="fade">kayelygroup.com</div>
+  </section>
+
+  <div id="brand">KAYELY <span>GROUP</span></div>
+  <div id="chapters"></div>
+</div>
+
+<script>
+/* ============================================================
+   Moteur d'animation déterministe : render(t) dessine l'image t.
+   ============================================================ */
+const DURATION = 104;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => clamp((t - s) / d);
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeBack = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const lerp = (a, b, p) => a + (b - a) * p;
+const fcfa = n => Math.round(n).toLocaleString('fr-FR').replace(/ | /g, ' ');
+
+const ICONS = {
+  inv: '<path d="M6 2h9l3 3v17l-3-2-3 2-3-2-3 2V2z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+  box: '<path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+  wal: '<rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 13h2M2 10h20M6 6l10-4 2 4"/>',
+  acc: '<path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 006 0L7 7zM17 7l-3 7a3 3 0 006 0l-3-7z"/>',
+  ppl: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.8 0 5 2 5 5"/>',
+  prj: '<path d="M3 3v18h18"/><rect x="6" y="6" width="8" height="3" rx="1"/><rect x="10" y="11" width="9" height="3" rx="1"/><rect x="8" y="16" width="6" height="2.5" rx="1"/>',
+  shd: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  cld: '<path d="M7 18h10a4 4 0 000-8 6 6 0 00-11.5 1.5A3.5 3.5 0 007 18z"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
+  sav: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  hlp: '<circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 2-2.5 2-2.5 4M12 17v.5"/>',
+  mob: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>'
+};
+const svg = k => `<svg class="ico" viewBox="0 0 24 24">${ICONS[k]}</svg>`;
+
+const SERVICES = [
+  ['inv', 'Facturation & ventes'], ['box', 'Gestion des stocks'], ['wal', 'Trésorerie & paiements'],
+  ['acc', 'Comptabilité OHADA & fiscalité'], ['ppl', 'Ressources humaines & paie'],
+  ['prj', 'Gestion de projet'], ['shd', 'Hébergement & accompagnement']
+];
+
+/* ---------- construction du DOM généré ---------- */
+// mot « KAYELY GROUP » lettre par lettre
+$('#wordmark').innerHTML = 'KAYELY GROUP'.split('').map((c, i) =>
+  `<span class="ch${i > 6 ? ' g' : ''}" data-in="${(1.0 + i * 0.05).toFixed(2)}" data-fx="drop" data-d="0.6">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+
+// tuiles de la vue d'ensemble
+$('#tiles').innerHTML = SERVICES.map(([k, n], i) =>
+  `<div class="tile${i === 5 ? ' new' : ''}" data-in="${(1.0 + i * 0.35).toFixed(2)}" data-fx="pop" ${i === 5 ? 'id="tileNew"' : ''}>
+     ${i === 5 ? '<div class="badge-new" data-in="4.2" data-fx="stamp">NOUVEAU</div>' : ''}
+     <div class="ib">${svg(k)}</div>
+     <div><div class="n">0${i + 1}</div><div class="nm">${n}</div></div>
+   </div>`).join('');
+
+// barres de stock
+const STOCK = [['Teck', .82], ['Acajou', .64], ['Vernis', .55], ['Visserie', .74], ['Planches', .78, .16], ['Tissus', .46]];
+$('#bars').innerHTML = STOCK.map(([n, v], i) =>
+  `<div class="bar"><span class="qt" id="bq${i}"></span><i id="b${i}" style="height:${v * 100}%"></i><span class="lb">${n}</span></div>`).join('');
+
+// équipe RH
+const TEAM = [['AK', '#3B6FB6'], ['MD', '#E8720C'], ['YT', '#1E7A46'], ['FB', '#7A4FB3'], ['SK', '#B3261E'], ['IO', '#1F3864']];
+$('#team').innerHTML = TEAM.map(([n, c], i) =>
+  `<div class="av" style="background:${c}" data-in="${(0.8 + i * 0.12).toFixed(2)}" data-fx="pop">${n}</div>`).join('') +
+  `<div class="more" data-in="1.6" data-fx="fade">+ 18 collaborateurs</div>`;
+
+// Gantt
+const GANTT = [ // nom, début (0..1), largeur, réalisé (0..1), orange ?
+  ['Cadrage', 0.00, 0.17, 1.0], ['Conception', 0.12, 0.25, 1.0], ['Approvisionnement', 0.30, 0.22, 0.8, 1],
+  ['Fabrication', 0.40, 0.38, 0.35], ['Pose & tests', 0.72, 0.18, 0], ['Livraison', 0.88, 0.10, 0]
+];
+$('#gRows').innerHTML = GANTT.map(([n, s, w, d, o], i) =>
+  `<div class="g-row"><div class="nm">${n}</div><div class="trk">
+     <div class="g-bar${o ? ' or' : ''}" id="g${i}" style="left:${s * 100}%;width:${w * 100}%"><i id="gd${i}"></i></div>
+     ${i === 5 ? '<div class="ms" id="ms" style="left:calc(98% - 12px)"></div>' : ''}
+     ${i === 1 ? '<div class="ms" id="ms1" style="left:calc(37% - 12px)"></div>' : ''}
+   </div></div>`).join('');
+
+// Kanban : cartes avec positions [colonne, rang] et mouvements
+const KC = [
+  { t: 'Commande des planches de teck', c: '#E8720C', who: 'MD', wc: '#E8720C', tag: 'Achat', pos: [[1, 0], [2, 3]], mv: [11.4] },
+  { t: 'Plans validés par le client', c: '#1E7A46', who: 'AK', wc: '#3B6FB6', tag: 'Conception', pos: [[2, 0]] },
+  { t: 'Découpe des façades', c: '#3B6FB6', who: 'YT', wc: '#1E7A46', tag: 'Atelier', pos: [[0, 0], [1, 1], [1, 0]], mv: [10.0, 12.4] },
+  { t: 'Assemblage des meubles', c: '#3B6FB6', who: 'FB', wc: '#7A4FB3', tag: 'Atelier', pos: [[1, 1], [2, 2]], mv: [8.8] },
+  { t: 'Contrôle qualité', c: '#7A4FB3', who: 'SK', wc: '#B3261E', tag: 'Qualité', pos: [[0, 1], [0, 0]], mv: [10.6] },
+  { t: 'Facturation de l\'acompte', c: '#E8720C', who: 'IO', wc: '#1F3864', tag: 'Ventes', pos: [[2, 1]] },
+];
+$('#kcards').innerHTML = KC.map((k, i) =>
+  `<div class="kc" id="kc${i}" style="border-left-color:${k.c}"><b>${k.t}</b>
+     <div class="ft"><span>${k.tag}</span><span class="who" style="background:${k.wc}">${k.who}</span></div></div>`).join('');
+
+// barre de chapitres
+$('#chapters').innerHTML = SERVICES.map(([, n], i) =>
+  `<div class="c" id="ch${i}"><i></i>${''}</div>`).join('');
+$$('#chapters .c').forEach((c, i) => { const l = document.createElement('div'); l.className = 'lbl'; l.textContent = SERVICES[i][1]; c.parentNode.insertBefore(l, null); });
+// on place les libellés au-dessus de chaque segment
+(function placeLabels() {
+  const lbls = $$('#chapters .lbl');
+  $$('#chapters .c').forEach((c, i) => { c.style.overflow = 'visible'; c.appendChild(lbls[i]); });
+})();
+
+// satellites autour du bouclier
+const SATS = ['cld', 'key', 'sav', 'hlp', 'mob'];
+$('#orbit').innerHTML = SATS.map((k, i) => `<div class="sat" id="sat${i}">${svg(k)}</div>`).join('');
+
+/* ---------- effets d'entrée génériques ---------- */
+function applyFx(el, p, fx) {
+  const e = easeOut(p);
+  let tr = '', op = e;
+  switch (fx) {
+    case 'up': tr = `translateY(${(1 - e) * 50}px)`; break;
+    case 'down': tr = `translateY(${-(1 - e) * 40}px)`; break;
+    case 'left': tr = `translateX(${-(1 - e) * 70}px)`; break;
+    case 'right': tr = `translateX(${(1 - e) * 50}px)`; break;
+    case 'pop': { const b = p >= 1 ? 1 : easeBack(p); tr = `scale(${lerp(.6, 1, b)})`; break; }
+    case 'zoom': tr = `scale(${lerp(1.4, 1, e)})`; break;
+    case 'drop': tr = `translateY(${-(1 - easeBack(p)) * 80}px)`; op = clamp(p * 2); break;
+    case 'spin': { const b = p >= 1 ? 1 : easeBack(p); tr = `rotate(${(1 - e) * -120}deg) scale(${lerp(.3, 1, b)})`; break; }
+    case 'stamp': { tr = `rotate(-12deg) scale(${lerp(2.4, 1, easeOut(p))})`; op = clamp(p * 3); break; }
+    case 'grow': tr = `scaleX(${e})`; break;
+    case 'fade': default: tr = '';
+  }
+  // préserve une éventuelle transformation de base (ex. .cta centré)
+  const base = el.dataset.base || '';
+  el.style.transform = (base + ' ' + tr).trim();
+  el.style.opacity = op;
+}
+
+const scenes = $$('.scene').map(s => ({
+  el: s, start: +s.dataset.start, dur: +s.dataset.dur, chapter: s.dataset.chapter,
+  items: $$('[data-in]', s).map(el => ({ el, at: +el.dataset.in, d: +(el.dataset.d || 0.7), fx: el.dataset.fx || 'fade' }))
+}));
+$('.cta').dataset.base = 'translateX(-50%)';
+
+/* ---------- animations spécifiques ---------- */
+const custom = {
+  's-intro'(lt) {
+    // léger zoom continu
+    $('#s-intro').style.transform = `scale(${1 + lt * 0.006})`;
+  },
+  's-overview'(lt) {
+    const g = prog(lt, 4.4, 1.2);
+    const pulse = lt > 4.4 ? (Math.sin((lt - 4.4) * 5) * .5 + .5) : 0;
+    $('#tileNew').style.boxShadow = `0 0 ${lerp(0, 60, g) + pulse * 30}px rgba(232,114,12,${.25 + .35 * g})`;
+  },
+  's1'(lt) {
+    for (let i = 0; i < 4; i++) {
+      const on = lt > 1.2 + i * 0.9;
+      $('#f' + i).classList.toggle('on', on);
+      if (i < 3) $('#fa' + i).style.transform = `scaleX(${easeInOut(prog(lt, 1.2 + i * 0.9, 0.9))})`;
+    }
+    const tot = 1210000 * 1.18;
+    $('#invTot').textContent = fcfa(tot * easeOut(prog(lt, 4.2, 1.6))) + ' FCFA';
+  },
+  's2'(lt) {
+    STOCK.forEach(([n, v, low], i) => {
+      let h = v * easeOut(prog(lt, 1.2 + i * 0.15, 1.0));
+      if (low !== undefined) h = lerp(h, low, easeInOut(prog(lt, 4.0, 1.4)));
+      const b = $('#b' + i);
+      b.style.transform = `scaleY(${v ? h / v : 0})`;
+      b.classList.toggle('low', low !== undefined && h < 0.3);
+      const q = $('#bq' + i);
+      q.textContent = Math.round(h * 600);
+      q.style.bottom = `calc(${h * 100}% + 8px)`;
+      q.style.color = (low !== undefined && h < 0.3) ? 'var(--danger)' : 'var(--navy)';
+      q.style.opacity = prog(lt, 1.4, .5);
+    });
+    const thr = $('#thr');
+    thr.style.top = `${120 + 380 * (1 - 0.3)}px`;
+    thr.style.opacity = prog(lt, 2.6, .6);
+    thr.style.clipPath = `inset(-40px ${100 - easeOut(prog(lt, 2.6, 1)) * 100}% -10px 0)`;
+  },
+  's3'(lt) {
+    const p = easeInOut(prog(lt, 1.8, 2.6));
+    const line = $('#treLine'), L = line.getTotalLength();
+    line.style.strokeDasharray = L; line.style.strokeDashoffset = L * (1 - p);
+    $('#treArea').style.opacity = p * .9;
+    const pt = line.getPointAtLength(L * p);
+    $('#treDot').setAttribute('cx', pt.x); $('#treDot').setAttribute('cy', pt.y);
+    const k = easeOut(prog(lt, 1.0, 2.2));
+    $('#k0').innerHTML = fcfa(845000 * k) + ' <small>FCFA</small>';
+    $('#k1').innerHTML = fcfa(12480000 * k) + ' <small>FCFA</small>';
+    $('#k2').innerHTML = fcfa(2315000 * k + (lt > 5.6 ? 75000 * easeOut(prog(lt, 5.6, .8)) : 0)) + ' <small>FCFA</small>';
+    $('#treUp').style.opacity = prog(lt, 4.2, .5);
+  },
+  's5'(lt) {
+    const net = 320000 + 45000 + 30000 - 22960 - 18400;
+    $('#netPay').textContent = fcfa(net * easeOut(prog(lt, 4.6, 1.6))) + ' FCFA';
+  },
+  's6'(lt) {
+    // phase flash « nouveau service »
+    const fl = $('#flash');
+    const out = prog(lt, 1.9, 0.5);
+    fl.style.opacity = 1 - out;
+    fl.style.transform = `scale(${1 + out * 0.15})`;
+    fl.style.visibility = out >= 1 ? 'hidden' : 'visible';
+    const r = $('#flashRing'), rp = prog(lt, 0.0, 1.6);
+    r.style.transform = `scale(${lerp(.2, 4.5, easeOut(rp))})`;
+    r.style.opacity = 1 - rp;
+    $('#pmMain').style.opacity = prog(lt, 2.1, .3);
+
+    // phase A (Gantt) puis phase B (Kanban)
+    const swap = easeInOut(prog(lt, 7.6, 0.8));
+    const back = easeInOut(prog(lt, 13.8, 0.8));
+    const a = $('#pmA'), b = $('#pmB');
+    const aIn = 1 - swap + back;
+    a.style.opacity = clamp(aIn); a.style.transform = `translateX(${(1 - clamp(aIn)) * -60}px)`;
+    b.style.opacity = clamp(swap - back); b.style.transform = `translateX(${(1 - clamp(swap - back)) * 60}px)`;
+
+    GANTT.forEach(([, , , d], i) => {
+      const gp = easeOut(prog(lt, 3.6 + i * 0.3, 0.8));
+      $('#g' + i).style.transform = `scaleX(${gp})`;
+      $('#gd' + i).style.width = `${d * 100 * easeInOut(prog(lt, 5.0 + i * 0.15, 1.2))}%`;
+    });
+    ['#ms', '#ms1'].forEach((s, j) => { const m = $(s); const mp = prog(lt, 5.4 + j * .3, .5); m.style.opacity = mp; m.style.transform = `rotate(45deg) scale(${mp >= 1 ? 1 : easeBack(mp)})`; });
+    const td = $('#today');
+    const tdp = easeInOut(prog(lt, 4.8, 2.0));
+    td.style.left = `${214 + (800 - 214 - 34) * lerp(0, 0.56, tdp)}px`;
+    td.style.opacity = prog(lt, 4.8, .4);
+    // retour sur le Gantt : on avance d'une semaine
+    if (lt > 14.2) td.style.left = `${214 + (800 - 214 - 34) * lerp(0.56, 0.64, easeInOut(prog(lt, 14.4, 1.2)))}px`;
+
+    const rp2 = easeOut(prog(lt, 4.6, 2.0)) * 0.62 + (lt > 14.4 ? 0.06 * easeOut(prog(lt, 14.4, 1.2)) : 0);
+    $('#ringArc').style.strokeDashoffset = 440 * (1 - rp2);
+    $('#ringPct').textContent = Math.round(rp2 * 100) + ' %';
+    const bp = easeOut(prog(lt, 5.0, 2.0)) * 0.58 + (lt > 14.4 ? 0.04 * easeOut(prog(lt, 14.4, 1.2)) : 0);
+    $('#budV').innerHTML = fcfa(18500000 * bp) + ' <small>/ 18 500 000 FCFA</small>';
+    $('#budG').style.transform = `scaleX(${bp})`;
+    $('#budP').textContent = Math.round(bp * 100) + ' %';
+
+    kanban(lt);
+  },
+  's7'(lt) {
+    SATS.forEach((k, i) => {
+      const ap = easeOut(prog(lt, 1.2 + i * .25, .8));
+      const ang = (i / SATS.length) * Math.PI * 2 + lt * 0.35;
+      const R = 230 * ap;
+      const s = $('#sat' + i);
+      s.style.transform = `translate(${Math.cos(ang) * R}px, ${Math.sin(ang) * R * 0.62}px) scale(${lerp(.4, 1, ap)})`;
+      s.style.opacity = ap;
+      s.style.zIndex = Math.sin(ang) > 0 ? 3 : 1;
+    });
+  },
+  's-outro'(lt) {
+    $('#s-outro').style.transform = `scale(${1 + lt * 0.005})`;
+  }
+};
+
+// Kanban : positions calculées à partir des colonnes et des rangs
+function kanban(lt) {
+  const colX = c => 24 + 16 + c * ((800 - 48 - 36) / 3 + 18);
+  const rowY = r => 90 + 56 + r * 150;
+  const counts = [0, 0, 0];
+  KC.forEach((k, i) => {
+    // étape courante
+    let step = 0, mp = 1;
+    (k.mv || []).forEach((t0, j) => { if (lt > t0) { step = j + 1; mp = easeInOut(prog(lt, t0, 0.9)); } });
+    const from = k.pos[Math.max(0, step - 1)], to = k.pos[step];
+    const x = lerp(colX(from[0]), colX(to[0]), step ? mp : 1);
+    const y = lerp(rowY(from[1]), rowY(to[1]), step ? mp : 1);
+    const lift = step && mp < 1 ? Math.sin(mp * Math.PI) : 0;
+    const appear = easeOut(prog(lt, 8.0 + i * 0.12, 0.6));
+    const el = $('#kc' + i);
+    el.style.transform = `translate(${x}px, ${y - lift * 26 + (1 - appear) * 30}px) rotate(${lift * 3}deg) scale(${1 + lift * 0.05})`;
+    el.style.opacity = appear;
+    el.style.zIndex = lift ? 10 : 1;
+    el.style.boxShadow = `0 ${8 + lift * 24}px ${22 + lift * 30}px rgba(21,41,77,${.12 + lift * .2})`;
+    counts[to[0]]++;
+  });
+  counts.forEach((c, i) => $('#cnt' + i).textContent = c);
+}
+
+/* ---------- fond, marque, chapitres ---------- */
+function background(t) {
+  $('#grid').style.transform = `translate(${(t * 12) % 80}px, ${(t * 6) % 80}px)`;
+  $('#blobA').style.transform = `translate(${1250 + Math.sin(t * .23) * 260}px, ${520 + Math.cos(t * .19) * 200}px)`;
+  $('#blobB').style.transform = `translate(${-150 + Math.cos(t * .17) * 220}px, ${-200 + Math.sin(t * .21) * 180}px)`;
+}
+
+function chrome(t) {
+  const on = prog(t, 14, .6) * (1 - prog(t, 96.4, .6));
+  $('#chapters').style.opacity = on;
+  $('#brand').style.opacity = on;
+  scenes.forEach(s => {
+    if (s.chapter === undefined) return;
+    const c = $('#ch' + s.chapter);
+    c.querySelector('i').style.transform = `scaleX(${prog(t, s.start, s.dur)})`;
+    const lbl = c.querySelector('.lbl');
+    const active = t >= s.start && t < s.start + s.dur;
+    lbl.style.color = active ? '#fff' : '#7F93BA';
+    lbl.style.opacity = active ? 1 : 0;
+  });
+}
+
+function render(t) {
+  background(t);
+  for (const s of scenes) {
+    const lt = t - s.start;
+    const vis = lt >= -0.01 && lt <= s.dur;
+    s.el.style.visibility = vis ? 'visible' : 'hidden';
+    if (!vis) { s.el.style.opacity = 0; continue; }
+    const fin = prog(lt, 0, 0.45), fout = 1 - prog(lt, s.dur - 0.55, 0.55);
+    s.el.style.opacity = Math.min(fin, fout);
+    s.el.style.filter = fout < 1 ? `blur(${(1 - fout) * 8}px)` : '';
+    for (const it of s.items) applyFx(it.el, prog(lt, it.at, it.d), it.fx);
+    if (custom[s.el.id]) custom[s.el.id](lt);
+  }
+  chrome(t);
+}
+window.render = render;
+window.DURATION = DURATION;
+
+/* ---------- lecture en temps réel (hors export) ---------- */
+if (!/[?&]export/.test(location.search)) {
+  let t0 = performance.now(), off = 0, paused = false;
+  const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); document.body.style.transform = `scale(${k})`; document.body.style.transformOrigin = '0 0'; };
+  addEventListener('resize', fit); fit();
+  addEventListener('keydown', e => {
+    if (e.code === 'Space') { paused = !paused; if (!paused) t0 = performance.now() - off * 1000; }
+    if (e.code === 'ArrowRight') { off = Math.min(DURATION, off + 5); t0 = performance.now() - off * 1000; }
+    if (e.code === 'ArrowLeft') { off = Math.max(0, off - 5); t0 = performance.now() - off * 1000; }
+  });
+  (function loop() { if (!paused) off = ((performance.now() - t0) / 1000) % DURATION; render(off); requestAnimationFrame(loop); })();
+} else {
+  render(0);
+}
+</script>
+</body>
+</html>
