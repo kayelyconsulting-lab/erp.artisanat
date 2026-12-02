@@ -1,0 +1,61 @@
+{
+  "_lisezmoi": "Texte de la voix off, scène par scène. Chaque phrase a un identifiant (id) : l'animation s'y cale automatiquement (data-cue dans kayely-services.html). Après modification, relancer : python3 video/voixoff.py",
+  "voix": "fr_FR-siwis-medium",
+  "vitesse": 1.06,
+  "pause_entre_phrases": 0.45,
+  "scenes": [
+    {
+      "id": "s-intro", "avant": 2.6, "apres": 1.0, "min": 7,
+      "phrases": [
+        ["intro", "Kayely Group. Conseil, formation et gestion de projets : nous accompagnons les entreprises à chaque étape de leur développement."]
+      ]
+    },
+    {
+      "id": "s-overview", "avant": 0.6, "apres": 1.2, "min": 8,
+      "phrases": [
+        ["ov1", "Notre offre repose sur trois métiers complémentaires."],
+        ["ov2", "Le conseil et la stratégie d'entreprise, la formation, et notre nouveau métier : la gestion de projets."]
+      ]
+    },
+    {
+      "id": "s1", "avant": 0.8, "apres": 1.2, "min": 10,
+      "phrases": [
+        ["c0", "Premier métier : le conseil et la stratégie d'entreprise."],
+        ["c1", "Nous vous accompagnons dès la création de votre entreprise : choix du statut juridique, formalités, et plan d'affaires."],
+        ["c2", "Nous structurons ensuite votre organisation : vos processus, vos équipes et vos outils de gestion."],
+        ["c3", "Nous vous aidons à obtenir des financements, avec des dossiers solides pour les banques et les investisseurs."],
+        ["c4", "Quand l'activité ralentit, nous construisons avec vous un plan de relance, pour retrouver la croissance."],
+        ["c5", "Enfin, nous développons des logiciels sur mesure, comme Kayely Gestion Pro, pour piloter votre entreprise au quotidien."]
+      ]
+    },
+    {
+      "id": "s2", "avant": 0.8, "apres": 1.2, "min": 10,
+      "phrases": [
+        ["f0", "Deuxième métier : la formation."],
+        ["f1", "Nous formons vos équipes en finance et en comptabilité,"],
+        ["f2", "en gestion de projet,"],
+        ["f3", "à la maîtrise des logiciels de gestion,"],
+        ["f4", "et à l'intelligence artificielle appliquée à l'entreprise."],
+        ["f5", "Des sessions pratiques, adaptées à votre contexte : vos collaborateurs repartent avec des compétences directement utilisables."]
+      ]
+    },
+    {
+      "id": "s3", "avant": 2.6, "apres": 1.2, "min": 10,
+      "phrases": [
+        ["p0", "Nouveau chez Kayely Group : la gestion de projets."],
+        ["p1", "Nous vous accompagnons du début à la fin de vos projets."],
+        ["p2", "Le cadrage, d'abord : objectifs, périmètre, budget et parties prenantes."],
+        ["p3", "La planification ensuite : les étapes, les jalons et les ressources de chaque activité."],
+        ["p4", "Puis le suivi-évaluation, avec des indicateurs pour mesurer l'avancement et les résultats."],
+        ["p5", "Et enfin, des rapports clairs, pour rendre compte à votre direction, à vos partenaires et à vos bailleurs."]
+      ]
+    },
+    {
+      "id": "s-outro", "avant": 0.8, "apres": 3.0, "min": 8,
+      "phrases": [
+        ["o1", "Kayely Group : un seul partenaire pour conseiller, former, et piloter vos projets."],
+        ["o2", "Contactez-nous dès aujourd'hui."]
+      ]
+    }
+  ]
+}
