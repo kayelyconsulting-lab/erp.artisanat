@@ -1,0 +1,305 @@
+{
+"fps": 30,
+"total": 4059,
+"scenes": [
+{
+"i": 0,
+"start": 0,
+"dur": 205,
+"voice": 30,
+"vdur": 153,
+"subs": [
+{
+"t": "Tutoriel : comment accéder à Kayely Gestion Pro, sur ordinateur et sur mobile.",
+"s": 30,
+"e": 183
+}
+]
+},
+{
+"i": 1,
+"start": 205,
+"dur": 317,
+"voice": 219,
+"vdur": 281,
+"subs": [
+{
+"t": "Avant de commencer, munissez-vous des informations transmises par Kayely Group :",
+"s": 219,
+"e": 352
+},
+{
+"t": "l'adresse du site, le code de votre société, votre identifiant,",
+"s": 352,
+"e": 458
+},
+{
+"t": "et votre code provisoire.",
+"s": 458,
+"e": 499
+}
+]
+},
+{
+"i": 2,
+"start": 522,
+"dur": 240,
+"voice": 535,
+"vdur": 204,
+"subs": [
+{
+"t": "Étape 1 : ouvrez votre navigateur, et saisissez l'adresse : erp.kayelygroup.com.",
+"s": 535,
+"e": 740
+}
+]
+},
+{
+"i": 3,
+"start": 762,
+"dur": 204,
+"voice": 776,
+"vdur": 168,
+"subs": [
+{
+"t": "Étape 2 : saisissez le code de votre société, puis cliquez sur : Accéder à mon espace.",
+"s": 776,
+"e": 944
+}
+]
+},
+{
+"i": 4,
+"start": 966,
+"dur": 214,
+"voice": 980,
+"vdur": 178,
+"subs": [
+{
+"t": "Étape 3 : entrez votre identifiant et votre code provisoire, puis cliquez sur : Se connecter.",
+"s": 980,
+"e": 1158
+}
+]
+},
+{
+"i": 5,
+"start": 1180,
+"dur": 243,
+"voice": 1194,
+"vdur": 207,
+"subs": [
+{
+"t": "Étape 4 : à la première connexion, choisissez votre propre code secret,",
+"s": 1194,
+"e": 1324
+},
+{
+"t": "d'au moins 8 caractères, et confirmez-le.",
+"s": 1324,
+"e": 1401
+}
+]
+},
+{
+"i": 6,
+"start": 1423,
+"dur": 307,
+"voice": 1437,
+"vdur": 271,
+"subs": [
+{
+"t": "Vous arrivez sur le tableau de bord :",
+"s": 1437,
+"e": 1498
+},
+{
+"t": "chiffre d'affaires, trésorerie, stock et graphiques, mis à jour en temps réel.",
+"s": 1498,
+"e": 1628
+},
+{
+"t": "Le menu à gauche donne accès à tous les modules.",
+"s": 1628,
+"e": 1708
+}
+]
+},
+{
+"i": 7,
+"start": 1731,
+"dur": 248,
+"voice": 1744,
+"vdur": 212,
+"subs": [
+{
+"t": "Pendant la période d'essai de 15 jours, cliquez sur :",
+"s": 1744,
+"e": 1834
+},
+{
+"t": "Activer maintenant, et collez la clé de licence fournie par Kayely Group.",
+"s": 1834,
+"e": 1957
+}
+]
+},
+{
+"i": 8,
+"start": 1979,
+"dur": 232,
+"voice": 1993,
+"vdur": 196,
+"subs": [
+{
+"t": "Exemple d'utilisation : pour créer une facture, ouvrez Facturation, puis Factures de vente,",
+"s": 1993,
+"e": 2149
+},
+{
+"t": "et cliquez sur Nouveau.",
+"s": 2149,
+"e": 2189
+}
+]
+},
+{
+"i": 9,
+"start": 2211,
+"dur": 318,
+"voice": 2225,
+"vdur": 282,
+"subs": [
+{
+"t": "Choisissez le client, ajoutez les articles et les quantités :",
+"s": 2225,
+"e": 2325
+},
+{
+"t": "les montants se calculent tout seuls.",
+"s": 2325,
+"e": 2387
+},
+{
+"t": "Enregistrez : le stock et la comptabilité sont mis à jour automatiquement.",
+"s": 2387,
+"e": 2507
+}
+]
+},
+{
+"i": 10,
+"start": 2530,
+"dur": 220,
+"voice": 2543,
+"vdur": 184,
+"subs": [
+{
+"t": "Retrouvez aussi vos stocks, vos soldes de caisse et de banque,",
+"s": 2543,
+"e": 2649
+},
+{
+"t": "et vos états financiers SYSCOHADA, en un clic.",
+"s": 2649,
+"e": 2727
+}
+]
+},
+{
+"i": 11,
+"start": 2749,
+"dur": 166,
+"voice": 2763,
+"vdur": 130,
+"subs": [
+{
+"t": "Pour plus de sécurité, activez la double authentification, dans les paramètres.",
+"s": 2763,
+"e": 2893
+}
+]
+},
+{
+"i": 12,
+"start": 2915,
+"dur": 189,
+"voice": 2929,
+"vdur": 153,
+"subs": [
+{
+"t": "Sur mobile, c'est la même adresse et les mêmes étapes,",
+"s": 2929,
+"e": 3017
+},
+{
+"t": "depuis le navigateur de votre téléphone.",
+"s": 3017,
+"e": 3082
+}
+]
+},
+{
+"i": 13,
+"start": 3104,
+"dur": 260,
+"voice": 3118,
+"vdur": 224,
+"subs": [
+{
+"t": "Le bouton menu, en haut à gauche, ouvre tous les modules.",
+"s": 3118,
+"e": 3218
+},
+{
+"t": "Vous pouvez créer une facture en quelques secondes, où que vous soyez.",
+"s": 3218,
+"e": 3342
+}
+]
+},
+{
+"i": 14,
+"start": 3364,
+"dur": 216,
+"voice": 3378,
+"vdur": 180,
+"subs": [
+{
+"t": "Astuce : ajoutez Kayely Gestion Pro à l'écran d'accueil de votre téléphone,",
+"s": 3378,
+"e": 3499
+},
+{
+"t": "pour l'ouvrir comme une application.",
+"s": 3499,
+"e": 3558
+}
+]
+},
+{
+"i": 15,
+"start": 3580,
+"dur": 479,
+"voice": 3594,
+"vdur": 331,
+"subs": [
+{
+"t": "Une fois terminé, pensez à vous déconnecter.",
+"s": 3594,
+"e": 3720
+},
+{
+"t": "Besoin d'aide ?",
+"s": 3720,
+"e": 3763
+},
+{
+"t": "Contactez Kayely Group au 05 00 70 65 60, ou par e-mail.",
+"s": 3763,
+"e": 3924
+}
+]
+}
+]
+}

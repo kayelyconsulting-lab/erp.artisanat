@@ -1,4 +1,4 @@
-# Pub vidéo Kayely Group
+# Vidéos Kayely Group (pub et tutoriel)
 
 Publicité en motion design pour Kayely Group / KAYELY GESTION PRO, réalisée avec [Remotion](https://www.remotion.dev) (React).
 Voix off française, musique, sous-titres animés et vrai logo.
@@ -36,6 +36,31 @@ npm run rendu    # rend les 4 vidéos dans out/ (nécessite ffmpeg pour la versi
   - `mix15.m4a` : bande-son de la version 15 s.
 
 Si vous changez le texte de la voix off, régénérez les phrases, refaites le mixage, puis ajustez `T` et `captions.json`.
+
+## Tutoriel vidéo de l'ERP (composition `Tuto`)
+
+Vidéo de 2 min 15 (1920×1080) qui montre pas à pas l'accès à KAYELY GESTION PRO et son utilisation,
+sur ordinateur puis sur mobile. Elle utilise de **vraies captures** de l'ERP de ce dépôt, sur une
+société fictive « Akwaba Services SARL » (code `akwaba`) remplie de données de démonstration.
+
+```bash
+npm run rendu:tuto        # produit out/kayely-tutoriel-erp.mp4
+```
+
+- `src/Tuto.tsx` : l'animation (cadre navigateur et téléphone, curseur, clics, saisie simulée, zooms, surbrillances).
+  - `PANEL` : numéro, titre et consigne de chaque étape (panneau de gauche).
+  - `D_SHOTS`, `D_CAM`, `D_CURSOR`, `D_HLS`, `D_MASKS` : écrans, zooms, curseur, encadrés et saisie côté ordinateur ; `M_...` côté mobile.
+  - `at(étape, secondes)` place une action par rapport au début de la phrase de voix off de cette étape.
+- `src/tuto-timeline.json` : durée de chaque étape et sous-titres (généré par `tutoriel/chronologie.py`).
+- `src/tuto-boxes.json` : position des boutons et champs sur chaque capture (généré par `tutoriel/preparer.py`).
+- `public/tuto/` : captures (`d..` ordinateur, `m..` mobile) et bande-son `audio.m4a`.
+- `tutoriel/` :
+  - `voix/textes.txt` et `voix/0..15.m4a` : les 16 phrases de voix off (voix Piper `fr_FR-siwis-medium`).
+  - `chronologie.py` : recalcule la chronologie, la musique (`musique_tuto.py`) et le mixage après un changement de voix off.
+  - `capturer.sh` : refait toutes les captures après une évolution de l'ERP (serveur PHP local, société de démonstration, Playwright).
+
+Après de nouvelles captures, vérifiez les images clés (`npm run apercu` ou `npm run studio`) : si un écran a changé de
+mise en page, ajustez les zooms et les encadrés dans `src/Tuto.tsx`.
 
 ## Licence Remotion
 

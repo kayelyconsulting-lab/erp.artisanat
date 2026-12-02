@@ -4,6 +4,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p out
+if [ "${1:-}" = "tuto" ]; then
+  BR=(); [ -n "${REMOTION_BROWSER:-}" ] && BR=(--browser-executable="$REMOTION_BROWSER")
+  npx remotion render src/index.ts Tuto out/kayely-tutoriel-erp.mp4 --crf=20 --overwrite "${BR[@]}"
+  exit 0
+fi
 BR=()
 [ -n "${REMOTION_BROWSER:-}" ] && BR=(--browser-executable="$REMOTION_BROWSER")
 for c in PubV:kayely-reseaux-9x16 Pub45:kayely-reseaux-4x5 PubH:kayely-reseaux-16x9; do

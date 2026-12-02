@@ -1,0 +1,16 @@
+Tutoriel : comment accéder à Kayéli Gestion Pro, sur ordinateur et sur mobile.
+Avant de commencer, munissez-vous des informations transmises par Kayéli Group : l'adresse du site, le code de votre société, votre identifiant, et votre code provisoire.
+Étape un : ouvrez votre navigateur, et saisissez l'adresse : é, erre, pé, point kayéli group point com.
+Étape deux : saisissez le code de votre société, puis cliquez sur : Accéder à mon espace.
+Étape trois : entrez votre identifiant et votre code provisoire, puis cliquez sur : Se connecter.
+Étape quatre : à la première connexion, choisissez votre propre code secret, d'au moins huit caractères, et confirmez-le.
+Vous arrivez sur le tableau de bord : chiffre d'affaires, trésorerie, stock et graphiques, mis à jour en temps réel. Le menu à gauche donne accès à tous les modules.
+Pendant la période d'essai de quinze jours, cliquez sur : Activer maintenant, et collez la clé de licence fournie par Kayéli Group.
+Exemple d'utilisation : pour créer une facture, ouvrez Facturation, puis Factures de vente, et cliquez sur Nouveau.
+Choisissez le client, ajoutez les articles et les quantités : les montants se calculent tout seuls. Enregistrez : le stock et la comptabilité sont mis à jour automatiquement.
+Retrouvez aussi vos stocks, vos soldes de caisse et de banque, et vos états financiers Syscoada, en un clic.
+Pour plus de sécurité, activez la double authentification, dans les paramètres.
+Sur mobile, c'est la même adresse et les mêmes étapes, depuis le navigateur de votre téléphone.
+Le bouton menu, en haut à gauche, ouvre tous les modules. Vous pouvez créer une facture en quelques secondes, où que vous soyez.
+Astuce : ajoutez Kayéli Gestion Pro à l'écran d'accueil de votre téléphone, pour l'ouvrir comme une application.
+Une fois terminé, pensez à vous déconnecter. Besoin d'aide ? Contactez Kayéli Group au zéro cinq, zéro zéro, soixante-dix, soixante-cinq, soixante, ou par e-mail.

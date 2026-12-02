@@ -4,7 +4,10 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "rendu": "bash rendu.sh",
-    "apercu": "node stills.mjs PubV 100 365 600 940"
+    "apercu": "node stills.mjs PubV 100 365 600 940",
+    "rendu:tuto": "bash rendu.sh tuto",
+    "captures:tuto": "bash tutoriel/capturer.sh",
+    "chronologie:tuto": "python3 tutoriel/chronologie.py"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.545",
