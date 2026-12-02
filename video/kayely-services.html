@@ -36,7 +36,6 @@
   .left{position:absolute;left:130px;top:140px;width:800px}
   .kicker{display:inline-flex;align-items:center;gap:14px;font-size:22px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--or2)}
   .kicker .num{color:#fff;background:var(--or);border-radius:10px;padding:6px 14px;letter-spacing:.05em}
-  .newtag{display:inline-block;background:var(--or);color:#fff;font-size:18px;font-weight:800;letter-spacing:.16em;padding:8px 14px;border-radius:10px}
   h2.title{font-size:64px;line-height:1.05;font-weight:800;letter-spacing:-.02em;margin-top:24px}
   h2.title em{font-style:normal;color:var(--or2)}
   p.lead{font-size:26px;line-height:1.45;color:#C9D6EE;margin-top:22px;max-width:760px}
@@ -88,7 +87,6 @@
   .mcard .ic svg{width:54px;height:54px}
   .mcard h3{font-size:40px;line-height:1.15;font-weight:800;color:var(--navy);margin-top:34px}
   .mcard p{font-size:25px;line-height:1.45;color:#3A4660;margin-top:18px}
-  .mcard .badge{position:absolute;top:-20px;right:30px;background:var(--or);color:#fff;font-size:19px;font-weight:800;letter-spacing:.16em;padding:10px 18px;border-radius:12px;box-shadow:0 12px 30px rgba(253,130,6,.5)}
   .c-navy{background:var(--navy);color:#fff} .c-yel{background:var(--yel);color:var(--navy)} .c-blu{background:var(--blue);color:#fff}
 
   /* ---------- 01 conseil ---------- */
@@ -158,10 +156,6 @@
   .seal svg{width:50px;height:50px}
 
   /* ---------- 03 gestion de projets ---------- */
-  .flash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;z-index:5}
-  .flash .ring{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:6px solid var(--or)}
-  .flash .nb{font-size:30px;font-weight:800;letter-spacing:.4em;color:var(--or2)}
-  .flash .tt{font-size:116px;font-weight:900;letter-spacing:-.02em}
   .charter{left:40px;top:40px;width:720px;height:640px}
   .charter .row{display:flex;gap:22px;align-items:center;padding:26px 32px;border-bottom:1px solid var(--line)}
   .charter .row .lb{flex:0 0 170px;font-size:16px;font-weight:800;color:var(--soft);letter-spacing:.06em;text-transform:uppercase}
@@ -257,8 +251,7 @@
         <h3>Formation</h3>
         <p>Finance, comptabilité, gestion de projet, logiciels et IA.</p>
       </div>
-      <div class="mcard" id="mNew" data-in="ov2+3.4" data-fx="pop">
-        <div class="badge" data-in="ov2+4.4" data-fx="stamp">NOUVEAU</div>
+      <div class="mcard" data-in="ov2+3.0" data-fx="pop">
         <div class="ic c-blu"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M11 7h3a3 3 0 013 3v3"/></svg></div>
         <h3>Gestion de projets</h3>
         <p>Cadrage, planification, suivi-évaluation et rapports.</p>
@@ -415,16 +408,11 @@
     </div>
   </section>
 
-  <!-- ===================== 03 GESTION DE PROJETS (NOUVEAU) ===================== -->
+  <!-- ===================== 03 GESTION DE PROJETS ===================== -->
   <section class="scene" id="s3">
-    <div class="flash" id="flash">
-      <div class="ring" id="flashRing"></div>
-      <div class="nb" data-in="0.15" data-fx="fade">NOUVEAU MÉTIER</div>
-      <div class="tt" data-in="0.3" data-fx="zoom">Gestion de projets</div>
-    </div>
     <div id="pmMain">
       <div class="left">
-        <div class="kicker" data-in="p0+0.1" data-fx="left"><span class="num" style="background:var(--blue)">03</span> Projets <span class="newtag">NOUVEAU</span></div>
+        <div class="kicker" data-in="p0+0.1" data-fx="left"><span class="num" style="background:var(--blue)">03</span> Projets</div>
         <h2 class="title" data-in="p0+0.3" data-fx="left">Gestion<br><em style="color:#7FB2F5">de projets</em></h2>
         <p class="lead" data-in="p1" data-fx="left">Nous pilotons vos projets de bout en bout, du cadrage jusqu'aux rapports.</p>
         <div class="steps blu">
@@ -435,8 +423,15 @@
         </div>
       </div>
       <div class="right">
+        <!-- introduction du métier -->
+        <div class="panel" data-show="0.6" data-hide="p1+0.6">
+          <div class="card" style="left:150px;top:180px;width:500px;height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px">
+            <div class="c-blu" style="width:170px;height:170px;border-radius:50%;display:flex;align-items:center;justify-content:center"><svg class="ico" viewBox="0 0 24 24" style="width:86px;height:86px"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M11 7h3a3 3 0 013 3v3"/></svg></div>
+            <div style="font-size:34px;font-weight:900;color:var(--navy);text-align:center;line-height:1.2">Du cadrage<br>aux rapports</div>
+          </div>
+        </div>
         <!-- cadrage -->
-        <div class="panel" data-show="p1+0.3" data-hide="p3">
+        <div class="panel" data-show="p1+0.6" data-hide="p3">
           <div class="card charter">
             <div class="hd"><span class="t">Fiche de cadrage</span><span class="pill bl">Projet : Centre de formation</span></div>
             <div class="row" data-in="p2+0.6" data-fx="right"><span class="lb">Objectifs</span><span class="vl">Former 400 jeunes aux métiers du numérique en 12 mois</span><span class="check" data-in="p2+1.2" data-fx="pop"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></div>
@@ -604,11 +599,6 @@ const custom = {
     lg.style.clipPath = `inset(-10% ${100 - p * 100}% -10% 0)`;
     lg.style.transform = `scale(${lerp(1.12, 1, easeOut(prog(lt, 0.2, 2.2))) + lt * 0.004})`;
   },
-  's-overview'(lt) {
-    const g = prog(lt, C('ov2') + 4.4, 1);
-    const pulse = g > 0 ? Math.sin((lt - C('ov2') - 4.4) * 4) * .5 + .5 : 0;
-    $('#mNew').style.boxShadow = `0 40px 90px rgba(0,0,0,.35), 0 0 ${g * 50 + pulse * 30}px rgba(253,130,6,${.55 * g})`;
-  },
   's1'(lt) {
     ['#bp0', '#bp1', '#bp2', '#bp3'].forEach((s, i) => $(s).style.transform = `scaleY(${easeOut(prog(lt, C('c1') + 1.4 + i * .25, .8))})`);
     $$('#orgSvg .ol').forEach((p, i) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L * (1 - easeInOut(prog(lt, C('c2') + 0.7 + i * .1, .9))); });
@@ -638,12 +628,6 @@ const custom = {
     });
   },
   's3'(lt) {
-    const fl = $('#flash'), out = prog(lt, C('p0') - 0.6, 0.6);
-    fl.style.opacity = 1 - out; fl.style.transform = `scale(${1 + out * 0.15})`;
-    fl.style.visibility = out >= 1 ? 'hidden' : 'visible';
-    const r = $('#flashRing'), rp = prog(lt, 0, 1.8);
-    r.style.transform = `scale(${lerp(.2, 4.5, easeOut(rp))})`; r.style.opacity = 1 - rp;
-    $('#pmMain').style.opacity = prog(lt, C('p0') - 0.3, .3);
 
     $('#chBud').textContent = fcfa(185000000 * easeOut(prog(lt, C('p2') + 2.6, 1.4)));
     GANTT.forEach(([, , , d, , ms], i) => {

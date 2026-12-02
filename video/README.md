@@ -1,6 +1,6 @@
 # Vidéo de présentation — Kayely Group, nos trois métiers
 
-Vidéo en motion design avec voix off française (1920×1080, 30 i/s, environ 2 min). Elle présente les trois métiers de Kayely Group et met en avant le nouveau métier **Gestion de projets**.
+Vidéo en motion design avec voix off française (1920×1080, 30 i/s, environ 2 min). Elle présente les trois métiers de Kayely Group, dont la **gestion de projets**.
 
 | Fichier | Rôle |
 |---|---|
@@ -17,7 +17,7 @@ Vidéo en motion design avec voix off française (1920×1080, 30 i/s, environ 2 
 ## Déroulé
 
 1. **Ouverture** : le logo se dévoile, puis l'accroche « Conseil · Formation · Gestion de projets ».
-2. **Nos trois métiers** : trois cartes apparaissent, et le badge **NOUVEAU** se pose sur Gestion de projets.
+2. **Nos trois métiers** : trois cartes apparaissent.
 3. **01 Conseil et stratégie d'entreprise.** Cinq étapes s'allument au rythme de la voix :
    - Création : statut juridique, formalités, plan d'affaires.
    - Organisation : un organigramme se construit.
@@ -25,7 +25,7 @@ Vidéo en motion design avec voix off française (1920×1080, 30 i/s, environ 2 
    - Relance : la courbe du chiffre d'affaires repart à la hausse.
    - Logiciels sur mesure : un écran de Kayely Gestion Pro.
 4. **02 Formation** : quatre parcours (finance et comptabilité, gestion de projet, logiciels, IA), puis une attestation de formation.
-5. **03 Gestion de projets (NOUVEAU).** Un écran « Nouveau métier », puis :
+5. **03 Gestion de projets** :
    - Cadrage : fiche de cadrage.
    - Planification : planning avec jalons et ressources.
    - Suivi-évaluation : indicateurs, avancement, prévu face au réalisé.

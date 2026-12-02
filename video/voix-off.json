@@ -14,7 +14,7 @@
       "id": "s-overview", "avant": 0.6, "apres": 1.2, "min": 8,
       "phrases": [
         ["ov1", "Notre offre repose sur trois métiers complémentaires."],
-        ["ov2", "Le conseil et la stratégie d'entreprise, la formation, et notre nouveau métier : la gestion de projets."]
+        ["ov2", "Le conseil et la stratégie d'entreprise, la formation, et la gestion de projets."]
       ]
     },
     {
@@ -40,9 +40,9 @@
       ]
     },
     {
-      "id": "s3", "avant": 2.6, "apres": 1.2, "min": 10,
+      "id": "s3", "avant": 0.8, "apres": 1.2, "min": 10,
       "phrases": [
-        ["p0", "Nouveau chez Kayely Group : la gestion de projets."],
+        ["p0", "Troisième métier : la gestion de projets."],
         ["p1", "Nous vous accompagnons du début à la fin de vos projets."],
         ["p2", "Le cadrage, d'abord : objectifs, périmètre, budget et parties prenantes."],
         ["p3", "La planification ensuite : les étapes, les jalons et les ressources de chaque activité."],
